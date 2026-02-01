@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, MapPin, Car, Facebook, Twitter, Instagram } from 'lucide-react';
+import { Menu, X, Phone, MapPin, Mail, Car, Facebook, Twitter, Instagram } from 'lucide-react';
+import { CONTACT_INFO } from '../constants';
 
 export const Header: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -52,22 +53,24 @@ export const Header: React.FC = () => {
       <div className="bg-white border-b border-gray-200">
         <div className="container mx-auto px-4 py-2">
           <div className="flex flex-wrap items-center justify-between text-sm">
-            {/* Left: Location and Phone Numbers */}
+            {/* Left: Locations and Contact */}
             <div className="flex flex-wrap items-center gap-4 md:gap-8">
-              {/* Mombasa Location */}
+              {/* Nairobi Location */}
               <div className="flex flex-wrap items-center gap-3">
                 <div className="flex items-center gap-1 text-gray-700">
                   <MapPin size={16} className="text-red-500" />
-                  <span className="text-xs font-semibold">Mombasa next to Village Market</span>
+                  <span className="text-xs font-semibold">{CONTACT_INFO.locations[0].address}</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <a href="tel:+254700000000" className="flex items-center gap-1 text-gray-700 hover:text-blue-600">
-                    <Phone size={14} className="text-red-500" />
-                    <span className="text-xs">+254 700 000 000</span>
-                  </a>
-                  <a href="tel:+254700000000" className="flex items-center gap-1 text-gray-700 hover:text-blue-600">
-                    <Phone size={14} className="text-red-500" />
-                    <span className="text-xs">+254 700 000 000</span>
+                  {CONTACT_INFO.phones.map((phone) => (
+                    <a key={phone} href={`tel:${phone.replace(/\s/g, '')}`} className="flex items-center gap-1 text-gray-700 hover:text-blue-600">
+                      <Phone size={14} className="text-red-500" />
+                      <span className="text-xs">{phone}</span>
+                    </a>
+                  ))}
+                  <a href={`mailto:${CONTACT_INFO.email}`} className="flex items-center gap-1 text-gray-700 hover:text-blue-600">
+                    <Mail size={14} className="text-red-500" />
+                    <span className="text-xs">{CONTACT_INFO.email}</span>
                   </a>
                 </div>
               </div>

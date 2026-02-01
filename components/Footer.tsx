@@ -1,5 +1,6 @@
 import React from 'react';
-import { Facebook, Instagram, Twitter, MapPin, Phone, Mail } from 'lucide-react';
+import { Facebook, Instagram, Twitter, Github, MapPin, Phone, Mail } from 'lucide-react';
+import { CONTACT_INFO } from '../constants';
 
 export const Footer: React.FC = () => {
   return (
@@ -16,6 +17,7 @@ export const Footer: React.FC = () => {
               <a href="#" className="hover:text-white transition"><Facebook size={20} /></a>
               <a href="#" className="hover:text-white transition"><Instagram size={20} /></a>
               <a href="#" className="hover:text-white transition"><Twitter size={20} /></a>
+              <a href={CONTACT_INFO.github} target="_blank" rel="noreferrer" className="hover:text-white transition"><Github size={20} /></a>
             </div>
           </div>
 
@@ -34,15 +36,17 @@ export const Footer: React.FC = () => {
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-blue-500 shrink-0 mt-0.5" />
-                <span>Ngong Road, Nairobi, Kenya</span>
+                <span>{CONTACT_INFO.locations[0].address}</span>
               </li>
-              <li className="flex items-center gap-3">
-                <Phone size={18} className="text-blue-500 shrink-0" />
-                <span>+254 700 123 456</span>
-              </li>
+              {CONTACT_INFO.phones.map((phone) => (
+                <li key={phone} className="flex items-center gap-3">
+                  <Phone size={18} className="text-blue-500 shrink-0" />
+                  <a href={`tel:${phone.replace(/\s/g, '')}`} className="hover:text-white transition">{phone}</a>
+                </li>
+              ))}
               <li className="flex items-center gap-3">
                 <Mail size={18} className="text-blue-500 shrink-0" />
-                <span>sales@pemiremotors.co.ke</span>
+                <a href={`mailto:${CONTACT_INFO.email}`} className="hover:text-white transition">{CONTACT_INFO.email}</a>
               </li>
             </ul>
           </div>

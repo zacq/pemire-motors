@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight, Shield, Award, PenTool as Tool, Search } from 'lucide-react';
-import { MOCK_VEHICLES } from '../constants';
+import { MOCK_VEHICLES, CONTACT_INFO } from '../constants';
 import { VehicleCard } from '../components/VehicleCard';
 
 // PERMIRE MOTORS: Add your hero image URLs here
@@ -60,7 +60,7 @@ export const Home: React.FC = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="https://wa.me/1234567890"
+              href={`https://wa.me/${CONTACT_INFO.phones[0].replace(/[^0-9]/g, '')}`}
               target="_blank"
               rel="noreferrer"
               className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-bold text-lg transition shadow-lg shadow-blue-900/50"

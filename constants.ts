@@ -158,3 +158,20 @@ export const APP_NAME = "Pemire Motors";
 export const CURRENCY = "KES";
 
 export const BODY_TYPES = ['SUV', 'Sedan', 'Hatchback', 'Truck', 'Coupe'];
+
+export const CONTACT_INFO = {
+  phones: ['+254 725 725319', '+254 738 111228'],
+  email: 'info@pemire.co.ke',
+  github: 'https://github.com/zacq/pemire-motors',
+  locations: [
+    {
+      name: 'Nairobi',
+      address: 'Limuru Road, next to Village Market',
+    },
+    {
+      name: 'Mombasa',
+      address: 'Mombasa Branch',
+    }
+  ]
+};
+

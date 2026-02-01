@@ -8,6 +8,8 @@ This contains everything you need to run your app locally.
 
 View your app in AI Studio: https://ai.studio/apps/drive/1jsjUYfkK4aDiOwrN4uiwFmSqCsL3Sryu
 
+GitHub Repository: https://github.com/zacq/pemire-motors.git
+
 ## Run Locally
 
 **Prerequisites:**  Node.js

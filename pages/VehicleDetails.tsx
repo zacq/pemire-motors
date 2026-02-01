@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { MOCK_VEHICLES, CURRENCY } from '../constants';
+import { MOCK_VEHICLES, CURRENCY, CONTACT_INFO } from '../constants';
 import { ChevronLeft, CheckCircle, Calendar, Gauge, Fuel, Users, Settings, Info, Phone, Share2 } from 'lucide-react';
 
 export const VehicleDetails: React.FC = () => {
@@ -49,9 +49,8 @@ export const VehicleDetails: React.FC = () => {
                   <button
                     key={idx}
                     onClick={() => setActiveImage(idx)}
-                    className={`flex-shrink-0 w-24 h-16 rounded-lg overflow-hidden border-2 transition ${
-                      activeImage === idx ? 'border-blue-500 ring-2 ring-blue-100' : 'border-transparent opacity-70 hover:opacity-100'
-                    }`}
+                    className={`flex-shrink-0 w-24 h-16 rounded-lg overflow-hidden border-2 transition ${activeImage === idx ? 'border-blue-500 ring-2 ring-blue-100' : 'border-transparent opacity-70 hover:opacity-100'
+                      }`}
                   >
                     <img src={img} alt="Thumbnail" className="w-full h-full object-cover" />
                   </button>
@@ -74,30 +73,30 @@ export const VehicleDetails: React.FC = () => {
 
               <h2 className="text-2xl font-bold text-slate-900 mb-4">Vehicle Overview</h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
-                 <div className="flex flex-col gap-1">
-                   <span className="text-gray-400 text-xs uppercase font-bold tracking-wider">Year</span>
-                   <div className="flex items-center gap-2 text-slate-800 font-semibold">
-                     <Calendar size={18} className="text-blue-500" /> {vehicle.year}
-                   </div>
-                 </div>
-                 <div className="flex flex-col gap-1">
-                   <span className="text-gray-400 text-xs uppercase font-bold tracking-wider">Mileage</span>
-                   <div className="flex items-center gap-2 text-slate-800 font-semibold">
-                     <Gauge size={18} className="text-blue-500" /> {vehicle.mileage.toLocaleString()} km
-                   </div>
-                 </div>
-                 <div className="flex flex-col gap-1">
-                   <span className="text-gray-400 text-xs uppercase font-bold tracking-wider">Fuel</span>
-                   <div className="flex items-center gap-2 text-slate-800 font-semibold">
-                     <Fuel size={18} className="text-blue-500" /> {vehicle.fuelType}
-                   </div>
-                 </div>
-                 <div className="flex flex-col gap-1">
-                   <span className="text-gray-400 text-xs uppercase font-bold tracking-wider">Transmission</span>
-                   <div className="flex items-center gap-2 text-slate-800 font-semibold">
-                     <Settings size={18} className="text-blue-500" /> {vehicle.transmission}
-                   </div>
-                 </div>
+                <div className="flex flex-col gap-1">
+                  <span className="text-gray-400 text-xs uppercase font-bold tracking-wider">Year</span>
+                  <div className="flex items-center gap-2 text-slate-800 font-semibold">
+                    <Calendar size={18} className="text-blue-500" /> {vehicle.year}
+                  </div>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <span className="text-gray-400 text-xs uppercase font-bold tracking-wider">Mileage</span>
+                  <div className="flex items-center gap-2 text-slate-800 font-semibold">
+                    <Gauge size={18} className="text-blue-500" /> {vehicle.mileage.toLocaleString()} km
+                  </div>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <span className="text-gray-400 text-xs uppercase font-bold tracking-wider">Fuel</span>
+                  <div className="flex items-center gap-2 text-slate-800 font-semibold">
+                    <Fuel size={18} className="text-blue-500" /> {vehicle.fuelType}
+                  </div>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <span className="text-gray-400 text-xs uppercase font-bold tracking-wider">Transmission</span>
+                  <div className="flex items-center gap-2 text-slate-800 font-semibold">
+                    <Settings size={18} className="text-blue-500" /> {vehicle.transmission}
+                  </div>
+                </div>
               </div>
 
               <hr className="border-gray-100 mb-8" />
@@ -128,15 +127,15 @@ export const VehicleDetails: React.FC = () => {
               <p className="text-gray-500 mb-6">{vehicle.year} • {vehicle.bodyType}</p>
 
               <div className="mb-8">
-                 <p className="text-sm text-gray-400 mb-1">Total Price</p>
-                 <p className="text-4xl font-bold text-blue-600">
-                   {CURRENCY} {vehicle.price.toLocaleString()}
-                 </p>
+                <p className="text-sm text-gray-400 mb-1">Total Price</p>
+                <p className="text-4xl font-bold text-blue-600">
+                  {CURRENCY} {vehicle.price.toLocaleString()}
+                </p>
               </div>
 
               <div className="space-y-3">
                 <a
-                  href="https://wa.me/1234567890"
+                  href={`https://wa.me/${CONTACT_INFO.phones[0].replace(/[^0-9]/g, '')}`}
                   target="_blank"
                   rel="noreferrer"
                   className="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-xl shadow-lg shadow-green-200 transition flex items-center justify-center gap-2"
@@ -151,9 +150,9 @@ export const VehicleDetails: React.FC = () => {
               </div>
 
               <div className="mt-6 pt-6 border-t border-gray-100 text-center">
-                 <button className="text-gray-500 hover:text-slate-900 text-sm font-medium flex items-center justify-center gap-2 mx-auto">
-                    <Share2 size={16} /> Share this vehicle
-                 </button>
+                <button className="text-gray-500 hover:text-slate-900 text-sm font-medium flex items-center justify-center gap-2 mx-auto">
+                  <Share2 size={16} /> Share this vehicle
+                </button>
               </div>
             </div>
           </div>
@@ -162,15 +161,18 @@ export const VehicleDetails: React.FC = () => {
 
       {/* Mobile Sticky CTA */}
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 md:hidden z-40 flex gap-3 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
-         <a
-            href="https://wa.me/1234567890"
-            className="flex-1 bg-green-500 text-white font-bold py-3 rounded-lg flex items-center justify-center gap-2"
-          >
-            <Phone size={18} /> WhatsApp
-          </a>
-          <button className="flex-1 bg-slate-900 text-white font-bold py-3 rounded-lg">
-             Call Now
-          </button>
+        <a
+          href={`https://wa.me/${CONTACT_INFO.phones[0].replace(/[^0-9]/g, '')}`}
+          className="flex-1 bg-green-500 text-white font-bold py-3 rounded-lg flex items-center justify-center gap-2"
+        >
+          <Phone size={18} /> WhatsApp
+        </a>
+        <a
+          href={`tel:${CONTACT_INFO.phones[0].replace(/[^0-9]/g, '')}`}
+          className="flex-1 bg-slate-900 text-white font-bold py-3 rounded-lg flex items-center justify-center gap-2"
+        >
+          Call Now
+        </a>
       </div>
     </div>
   );
